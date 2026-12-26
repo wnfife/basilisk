@@ -634,3 +634,14 @@ class TestCppMode:
             assert meta["fields"][0]["kind"] == "unknown"
         except ValueError:
             pass  # _check_diagnostics fired - also an acceptable outcome
+
+    def test_namespaced_numeric_alias_is_unknown(self, hfile):
+        """A namespaced alias that resolves to an integer is not primitive metadata."""
+        src = (
+            "namespace Eigen { using VectorXd = int; } "
+            "typedef struct { Eigen::VectorXd q; } M;"
+        )
+        meta = parseStruct(str(hfile(src)), "M", compiler_args=["-x", "c++"])
+
+        assert meta["fields"][0]["kind"] == "unknown"
+        assert meta["complete"] is False

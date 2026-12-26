@@ -369,6 +369,8 @@ class StructParser:
             return _unknownField(name, written, offset, comment)
 
         if canonical.kind in _NUMERIC_TYPEKINDS:
+            if "::" in typ.spelling:
+                return _unknownField(name, typ.spelling, offset, comment)
             return {"kind": "primitive", "name": name, "ctype": typ.spelling,
                     "size_bytes": size, "offset_bytes": offset, "comment": comment}
 
