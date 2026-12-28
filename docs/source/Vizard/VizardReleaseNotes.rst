@@ -28,6 +28,14 @@ The first public beta of Vizard 2.5 lets you pick a spacecraft in a
 crowded scene, show just its orbit and watch its status change during
 playback.
 
+.. warning::
+
+   **Use Vizard 2.5.0-b8 or later for compact recordings and live streams.**
+   The Basilisk version tagged ``support/vizard-2.5.0-b8`` uses
+   :ref:`compact frames <vizardSetupFrames>` by default. Vizard 2.4,
+   including **2.4.1**, may combine separate thruster groups or lose
+   storage labels after the first frame.
+
 **To open an existing recording**, :ref:`download the beta <vizardDownload>`
 and select the ``.bin`` file on the **Playback** tab. You do not need to
 install Basilisk or convert the recording.
@@ -145,10 +153,8 @@ Recordings and live streams
   samples it buffered while waiting. If you also record the broadcast,
   the file omits those periodic copies.
 
-**Compatibility.** Use Vizard 2.5 or later for compact files and streams.
-Vizard 2.4 can group thrusters incorrectly or lose storage labels. The
-beta uses :ref:`Unity 6.3 LTS <vizardUnityEditor>` and requires macOS 12
-(Monterey) or later on a Mac.
+**System requirements.** The beta uses :ref:`Unity 6.3 LTS <vizardUnityEditor>`.
+On a Mac, it requires macOS 12 (Monterey) or later.
 
 .. note::
 
