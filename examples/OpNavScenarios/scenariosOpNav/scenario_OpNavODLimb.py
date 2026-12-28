@@ -245,4 +245,4 @@ def run(showPlots, simTime=None, *, saveFile=None, liveStream=False):
 
 
 if __name__ == "__main__":
-    run(True)
+    run(True, liveStream=True)

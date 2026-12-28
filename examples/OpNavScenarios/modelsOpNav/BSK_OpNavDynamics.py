@@ -197,7 +197,7 @@ class BSKDynamicModels:
 
         # Camera config
         self.cameraMod2.renderRate = int(mc.sec2nano(self.cameraRate))  # in
-        self.cameraMod2.sigma_CB = [0.0, 0.5, 0.0]
+        self.cameraMod2.sigma_CB = self.cameraMRP_CB
         self.cameraMod2.cameraPos_B = [0.0, 0.2, 2.2]  # in meters
         self.cameraMod2.resolution = self.cameraRez
         self.cameraMod2.fieldOfView = np.deg2rad(55)
@@ -324,12 +324,12 @@ class BSKDynamicModels:
             0.1,
             0.1,
             0.1,  # Velocity
-            1e-18 * math.pi / 180.0,
-            1e-18 * math.pi / 180.0,
-            1e-18 * math.pi / 180.0,  # Attitude
-            1e-18 * math.pi / 180.0,
-            1e-18 * math.pi / 180.0,
-            1e-18 * math.pi / 180.0,  # Attitude Rate
+            4.0 / 36000.0 * math.pi / 180.0,
+            4.0 / 36000.0 * math.pi / 180.0,
+            4.0 / 36000.0 * math.pi / 180.0,  # Attitude
+            0.00025 * math.pi / 180.0,
+            0.00025 * math.pi / 180.0,
+            0.00025 * math.pi / 180.0,  # Attitude Rate
             5.0 * math.pi / 180.0,
             5.0 * math.pi / 180.0,
             5.0 * math.pi / 180.0,  # Sun vector
