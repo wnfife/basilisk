@@ -466,11 +466,16 @@ class BSKFswModels():
         self.trackingErrorCam.attNavInMsg.subscribeTo(SimBase.DynModels.SimpleNavObject.attOutMsg)
         messaging.AttGuidMsg_C_addAuthor(self.trackingErrorCam.attGuidOutMsg, self.attGuidMsg)
 
-        M2 =  rbk.euler2(90 * macros.D2R) #rbk.euler2(-90 * macros.D2R) #
-        M3 =  rbk.euler1(90 * macros.D2R) #rbk.euler3(90 * macros.D2R) #
+        M2 = rbk.euler2(90.0 * macros.D2R)
+        M3 = rbk.euler1(90.0 * macros.D2R)
+        horizon_offset_deg = 60.0  # [deg]
+        # Rotate in the Hill orbital plane from the velocity direction toward the position/radial direction.
+        M_horizon = rbk.euler3(horizon_offset_deg * macros.D2R)
         M_cam = rbk.MRP2C(SimBase.DynModels.cameraMRP_CB)
 
-        MRP = rbk.C2MRP(np.dot(np.dot(M3, M2), M_cam)) # This assures that the s/c does not control to the hill frame, but to a rotated frame such that the camera is pointing to the planet
+        MRP = rbk.C2MRP(
+            np.dot(np.dot(M_horizon, M3), np.dot(M2, M_cam))
+        )
         self.trackingErrorCam.sigma_R0R = MRP
         # self.trackingErrorCamData.sigma_R0R = [1./3+0.1, 1./3-0.1, 0.1-1/3]
 

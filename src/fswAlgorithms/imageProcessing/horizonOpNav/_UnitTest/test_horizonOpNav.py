@@ -410,7 +410,10 @@ def horizonOpNav_update(configuredPlanet=2, messagePlanet=0):
     return [testFailCount, ''.join(testMessages)]
 
 
-@pytest.mark.parametrize("configuredPlanet, messagePlanet", [(0, 0), (4, 0), (2, -1), (2, 4), (2, float("nan"))])
+@pytest.mark.parametrize(
+    "configuredPlanet, messagePlanet",
+    [(0, 0), (5, 0), (2, -1), (2, 5), (2, float("nan"))],
+)
 def test_horizonOpNav_rejects_unknown_planet(configuredPlanet, messagePlanet):
     """Reject unsupported targets before reading uninitialized planet radii."""
     module = horizonOpNav.horizonOpNav()

@@ -40,6 +40,7 @@ LimbFinding::LimbFinding()
     this->cannyThreshHigh = 200;
     this->cannyThreshLow = 100;
     this->limbNumThresh = 50;
+    this->planetTarget = 2;
 }
 
 /*! This is the destructor */
@@ -58,6 +59,9 @@ void LimbFinding::Reset(uint64_t CurrentSimNanos [[maybe_unused]])
     // check that the required message has not been connected
     if (!this->imageInMsg.isLinked()) {
         bskLogger.bskError("LimbFinding.imageInMsg wasn't connected.");
+    }
+    if (this->planetTarget < 1 || this->planetTarget > 4) {
+        bskLogger.bskError("LimbFinding.planetTarget must be between 1 and 4.");
     }
 }
 
@@ -120,7 +124,7 @@ void LimbFinding::UpdateState(uint64_t CurrentSimNanos)
             limbMsg.numLimbPoints += 1;
         }
         limbMsg.valid = 1;
-        limbMsg.planetIds = 2;
+        limbMsg.planetIds = this->planetTarget;
     }
 
     limbMsg.timeTag = (double)this->sensorTimeTag;

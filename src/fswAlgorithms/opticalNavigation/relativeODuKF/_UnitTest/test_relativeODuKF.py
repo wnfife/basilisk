@@ -380,7 +380,7 @@ if __name__ == "__main__":
     StateUpdateRelOD(False)
 
 
-@pytest.mark.parametrize("planet_id", [0, -1, 4])
+@pytest.mark.parametrize("planet_id", [0, -1, 5])
 def test_state_propagation_rejects_unknown_planet(planet_id):
     """Reject unsupported gravity models before modifying the propagated state."""
     data = relativeODuKF.RelODuKFConfig()
@@ -396,5 +396,23 @@ def test_state_propagation_rejects_unknown_planet(planet_id):
             relativeODuKF.relODStateProp(data, state, 1.0)  # [s]
         assert relativeODuKF.doubleArray_getitem(state, 0) == 7000.0  # [km]
         assert all(relativeODuKF.doubleArray_getitem(state, index) == 0.0 for index in range(1, 6))
+    finally:
+        relativeODuKF.delete_doubleArray(state)
+
+
+def test_state_propagation_supports_moon():
+    """Use lunar gravity when the Moon target ID reaches the OD propagator."""
+    data = relativeODuKF.RelODuKFConfig()
+    data.planetId = 4
+    state = relativeODuKF.new_doubleArray(6)
+    try:
+        for index in range(6):
+            relativeODuKF.doubleArray_setitem(state, index, 0.0)
+        relativeODuKF.doubleArray_setitem(state, 0, 7000.0)  # [km]
+        relativeODuKF.relODStateProp(data, state, 1.0)  # [s]
+        lunar_acceleration = -4902.799 / (7000.0**2)  # [km/s^2]
+        assert relativeODuKF.doubleArray_getitem(state, 3) == pytest.approx(
+            lunar_acceleration, rel=1e-6
+        )
     finally:
         relativeODuKF.delete_doubleArray(state)

@@ -80,7 +80,17 @@ def test_module(show_plots, image, blur, cannyLow, cannyHigh, saveImage):
     assert testResults < 1, testMessage
 
 
-def limbFindingTest(show_plots, image, blur, cannyLow, cannyHigh, saveImage):
+def test_module_configures_moon_target(show_plots):
+    """Propagate the configured target ID in valid limb messages."""
+    testResults, testMessage = limbFindingTest(
+        show_plots, "moons.jpg", 3, 200, 300, False, planet_target=4
+    )
+    assert testResults < 1, testMessage
+
+
+def limbFindingTest(
+    show_plots, image, blur, cannyLow, cannyHigh, saveImage, planet_target=2
+):
 
     # Truth values from python
     imagePath = path + '/' + image
@@ -113,6 +123,7 @@ def limbFindingTest(show_plots, image, blur, cannyLow, cannyHigh, saveImage):
     module.cannyThreshHigh = cannyHigh
     module.cannyThreshLow = cannyLow
     module.blurrSize = blur
+    module.planetTarget = planet_target
 
     reference = []
     refPoints = 0
@@ -151,6 +162,7 @@ def limbFindingTest(show_plots, image, blur, cannyLow, cannyHigh, saveImage):
     unitTestSim.ExecuteSimulation()
 
     valid = dataLog.valid
+    planet_ids = dataLog.planetIds
     points = dataLog.limbPoints[:, :2*1000]
     numPoints = dataLog.numLimbPoints
 
@@ -183,6 +195,9 @@ def limbFindingTest(show_plots, image, blur, cannyLow, cannyHigh, saveImage):
     if valid[-1] != 1:
         testFailCount += 1
         testMessages.append("Validity test failed processing " + image)
+    if planet_ids[-1] != planet_target:
+        testFailCount += 1
+        testMessages.append("Target ID test failed processing " + image)
     if np.abs(numPoints[-1]-refPoints)>10:
         testFailCount += 1
         testMessages.append("NumPoints test failed processing " + image)

@@ -219,8 +219,11 @@ void relODStateProp(RelODuKFConfig* configData, double* stateInOut, double dt)
         muPlanet = MU_MARS; // [km^3/s^2]
     } else if (configData->planetId == 3) {
         muPlanet = MU_JUPITER; // [km^3/s^2]
+    } else if (configData->planetId == 4) {
+        muPlanet = MU_MOON; // [km^3/s^2]
     } else {
-        _bskError(configData->bskLogger, "relativeODuKF: planetId must be Earth (1), Mars (2), or Jupiter (3).");
+        _bskError(configData->bskLogger,
+                  "relativeODuKF: planetId must be Earth (1), Mars (2), Jupiter (3), or Moon (4).");
     }
 
     /*! Start RK4 */

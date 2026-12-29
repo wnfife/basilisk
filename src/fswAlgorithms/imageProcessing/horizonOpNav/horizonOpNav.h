@@ -42,7 +42,7 @@ typedef struct
     NavAttMsg_C attInMsg;                //!< attitude input message
     OpNavLimbMsg_C limbInMsg;            //!< limb input message
 
-    int32_t planetTarget;   //!< The planet targeted (None = 0, Earth = 1, Mars = 2, Jupiter = 3 are allowed)
+    int32_t planetTarget;   //!< The target body (Earth = 1, Mars = 2, Jupiter = 3, Moon = 4)
     double noiseSF;         //!< A scale factor to control measurement noise
     uint64_t lastWriteTime; //!< [ns] Last consumed limb message write time
     int hasReadMessage;     //!< Whether a limb message has been consumed since reset

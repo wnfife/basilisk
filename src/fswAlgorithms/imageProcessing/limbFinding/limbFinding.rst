@@ -20,6 +20,9 @@ It defers future images without publishing a new measurement.
 An old capture produces an invalid output. A file selected with
 ``filename`` is independent of the input message timing.
 
+Set ``planetTarget`` to the target body ID to write with valid limb detections.
+The default value is 2 (Mars), preserving the OpNav example behavior.
+
 .. bsk-module-io:: limbFinding
     :caption: Module I/O Messages
 

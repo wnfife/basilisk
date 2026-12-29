@@ -105,7 +105,8 @@ void Update_horizonOpNav(HorizonOpNavData* configData, uint64_t callTime, int64_
     /* A positive message ID overrides the configured target for this update.
        A zero ID means unspecified and must not erase the configured target. */
     if (limbIn.planetIds != 0.0) {
-        if (limbIn.planetIds != 1.0 && limbIn.planetIds != 2.0 && limbIn.planetIds != 3.0) {
+        if (limbIn.planetIds != 1.0 && limbIn.planetIds != 2.0 &&
+            limbIn.planetIds != 3.0 && limbIn.planetIds != 4.0) {
             _bskError(configData->bskLogger, "horizonOpNav: unsupported limb planet ID.");
         }
         configData->planetTarget = (int32_t)limbIn.planetIds;
@@ -123,8 +124,13 @@ void Update_horizonOpNav(HorizonOpNavData* configData, uint64_t callTime, int64_
         planetRad_Eq = REQ_JUPITER * 1E3; // in m
         planetRad_Pol = planetRad_Eq;
         opNavMsgOut.planetID = configData->planetTarget;
+    } else if (configData->planetTarget == 4) {
+        planetRad_Eq = REQ_MOON * 1E3; // Moon is modeled as a sphere.
+        planetRad_Pol = planetRad_Eq;
+        opNavMsgOut.planetID = configData->planetTarget;
     } else {
-        _bskError(configData->bskLogger, "horizonOpNav: planetTarget must be Earth (1), Mars (2), or Jupiter (3).");
+        _bskError(configData->bskLogger,
+                  "horizonOpNav: planetTarget must be Earth (1), Mars (2), Jupiter (3), or Moon (4).");
     }
     m33Set(1 / planetRad_Eq, 0, 0, 0, 1 / planetRad_Eq, 0, 0, 0, 1 / planetRad_Pol, Q);
 

@@ -79,7 +79,7 @@ typedef struct
     double measNoise[ODUKF_N_MEAS * ODUKF_N_MEAS];   //!< [-] Measurement Noise
     double noiseSF;                                  //!< [-] Scale factor for Measurement Noise
 
-    int planetIdInit;           //!< [-] Planet being navigated initial value
+    int planetIdInit;           //!< [-] Earth=1, Mars=2, Jupiter=3, Moon=4
     int planetId;               //!< [-] Planet being navigated as per measurement
     uint32_t firstPassComplete; //!< [-] Flag to know if first filter update
     double postFits[3];         //!< [-] PostFit residuals
